@@ -8,6 +8,10 @@ Practical exercises for fleet teams, from the makers of Open VTS. This GitHub Pa
 
 Use the [offline worksheet](https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/d01-worksheet.html) or [blank CSV](./how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/buyer-test.csv). Use one copy per candidate configuration and label hardware and simulation runs separately. Keep completed records private. Choose Pass, Fail or Not tested. A failed required check blocks a configuration. All seven requirements need a documented pass and complete run details to advance. Compare the three preferences only after all are documented. The worksheet works without a server. Export or print before closing the tab.
 
+### Product screenshots
+
+[Open VTS product screenshots](https://openvts.io/resources/content-library/product-screenshots) supplied the Replay, Vehicle Details, Logs, Distance report, Team permissions and mobile History views. These are demo captures from pack 2.0 (September 3, 2026). The example trip is a separate synthetic test. The screenshots do not establish measured behavior. See [brand guidance](https://openvts.io/resources/content-library/brand-guidelines) for permitted use.
+
 ### Reproduce the example
 
 From the project root, using Python 3.9 or newer with no third-party packages, run

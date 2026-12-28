@@ -4,39 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>How to Evaluate GPS Tracking Software: A Reproducible Buyer Test</title>
-  <meta name="description" content="Test a GPS tracking platform with one vehicle. Download a buyer worksheet, replay a delayed fix and check duplicate records, export times, access and data exit.">
+  <meta name="description" content="Use six Open VTS screenshots and a blank buyer worksheet to test GPS tracking software for late positions, duplicates, exports, access and data ownership.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/">
   <link rel="icon" href="../feature/openvts-icon-black.svg" type="image/svg+xml">
   <meta property="og:title" content="How to Evaluate GPS Tracking Software: A Reproducible Buyer Test">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/">
-  <meta property="og:description" content="Test a GPS tracking platform with one vehicle. Download a buyer worksheet, replay a delayed fix and check duplicate records, export times, access and data exit.">
+  <meta property="og:description" content="Use six Open VTS screenshots and a blank buyer worksheet to test GPS tracking software for late positions, duplicates, exports, access and data ownership.">
   <meta property="og:site_name" content="Open VTS Guides">
-  <meta property="og:image" content="https://openvtsofficial.github.io/open-vts-guides/feature/yard-social.jpg">
+  <meta property="og:image" content="https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/screens/buyer-test.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A model van by a depot gate with a line of silver markers leading out of an underpass.">
+  <meta property="og:image:alt" content="Open VTS buyer guide with a map and the Replay timeline from the demonstration fleet.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Evaluate GPS Tracking Software: A Reproducible Buyer Test">
-  <meta name="twitter:description" content="Test a GPS tracking platform with one vehicle. Download a buyer worksheet, replay a delayed fix and check duplicate records, export times, access and data exit.">
-  <meta name="twitter:image" content="https://openvtsofficial.github.io/open-vts-guides/feature/yard-social.jpg">
-  <meta name="twitter:image:alt" content="A model van by a depot gate with a line of silver markers leading out of an underpass.">
+  <meta name="twitter:description" content="Use six Open VTS screenshots and a blank buyer worksheet to test GPS tracking software for late positions, duplicates, exports, access and data ownership.">
+  <meta name="twitter:image" content="https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/screens/buyer-test.jpg">
+  <meta name="twitter:image:alt" content="Open VTS buyer guide with a map and the Replay timeline from the demonstration fleet.">
   <meta name="author" content="Open VTS">
   <meta property="article:published_time" content="2026-12-28">
+  <link rel="preload" as="image" href="screens/replay.webp">
   <script defer src="replay.js"></script>
+  <script defer src="screens.js"></script>
   <link rel="preload" href="../feature/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../feature/guides.css">
+  <link rel="stylesheet" href="buyer.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to Evaluate GPS Tracking Software: A Reproducible Buyer Test",
   "url": "https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/",
-  "description": "Test a GPS tracking platform with one vehicle. Download a buyer worksheet, replay a delayed fix and check duplicate records, export times, access and data exit.",
+  "description": "Use six Open VTS screenshots and a blank buyer worksheet to test GPS tracking software for late positions, duplicates, exports, access and data ownership.",
   "image": [
-    "https://openvtsofficial.github.io/open-vts-guides/feature/yard-social.jpg",
-    "https://openvtsofficial.github.io/open-vts-guides/feature/yard.webp"
+    "https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/screens/buyer-test.jpg",
+    "https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/screens/replay.webp"
   ],
   "author": {
     "@type": "Organization",
@@ -58,6 +61,10 @@
   "mainEntityOfPage": "https://openvtsofficial.github.io/open-vts-guides/how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/",
   "articleSection": "Ownership and evaluation",
   "citation": [
+    "https://openvts.io/resources/content-library/product-screenshots",
+    "https://openvts.io/resources/documentation/superadmin-guide/superadmin-map-complete-fleet-tracking-guide",
+    "https://openvts.io/resources/documentation/admin-guide/team-management",
+    "https://openvts.io/resources/documentation/getting-started/what-is-open-vts",
     "https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html",
     "https://datatracker.ietf.org/doc/html/rfc3339#section-4.2"
   ]
@@ -68,57 +75,89 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast wrap">
   <a class="brand" href="../" aria-label="Open VTS Guides home"><img src="../feature/openvts-logo-primary-black.svg" alt="Open VTS" width="158" height="57"><span>Guides</span></a>
-  <nav aria-label="Primary"><a href="../" class="home-link">All guides</a><a href="#worksheet">Worksheet <span aria-hidden="true">↓</span></a></nav>
+  <nav aria-label="Primary"><a href="../" class="home-link">All guides</a><a href="#screen-replay" class="screens-link">Product screens</a><a href="#worksheet">Worksheet <span aria-hidden="true">↓</span></a></nav>
 </header>
+
 <main id="main">
 <article>
 <header class="wrap opening">
   <div class="eyebrow">Guide D01 <span class="slash">/</span> Ownership and evaluation</div>
   <h1>How to Evaluate GPS Tracking Software: A Reproducible Buyer Test</h1>
-  <p class="standfirst">A van reaches the east gate. Eight seconds later, the server receives a position from the underpass behind it. Where will your dispatcher send the loading crew?</p>
-  <div class="byline"><strong>By Open VTS</strong><time datetime="2026-12-28">December 28, 2026</time><a href="#method">Method and disclosure</a></div>
+  <p class="standfirst">The map says September 3. Replay shows a vehicle moving through September 2. Which position would you give the dispatcher?</p>
+  <div class="byline"><strong>By Open VTS</strong><time datetime="2026-12-28">December 28, 2026</time><a href="#method">Sources and disclosure</a></div>
 </header>
-<figure class="wrap hero">
-  <img width="1586" height="992" fetchpriority="high" src="../feature/yard.webp" alt="A model van by a depot gate with a line of silver markers leading out of an underpass.">
-  <figcaption>Illustration of the fictional depot route used in this exercise.</figcaption>
+<figure class="wrap opener capture desktop" id="screen-replay" data-screen="Replay">
+  <div class="capture-head"><span><img src="../feature/openvts-logo-primary-white.svg" width="124" height="45" alt="Open VTS"><span class="capture-title">Replay</span></span><small>Demo &nbsp; 01 / 06</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/replay.webp" data-inspect aria-label="Enlarge Open VTS Replay screenshot"><img fetchpriority="high" src="screens/replay.webp" width="1919" height="943" alt="Open VTS Replay shows a route on the map. The timeline reads September 2 and Last Updated reads September 3."></a>
+    <div class="reading">
+      <strong>Which clock are you reading?</strong>
+      <div class="detail"><span>Replay</span><div class="lens" aria-hidden="true" style="aspect-ratio:244/33"><img src="screens/replay.webp" alt="" width="1919" height="943" style="width:786.4754%;left:-209.8361%;top:-2239.3939%"></div></div>
+      <div class="detail"><span>Last Updated</span><div class="lens" aria-hidden="true" style="aspect-ratio:229/32"><img src="screens/replay.webp" alt="" width="1919" height="943" style="width:837.9913%;left:-731.4410%;top:-2825.0000%"></div></div>
+
+      <a class="enlarge" data-inspect href="screens/replay.webp">View full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>Open VTS demonstration data.</strong> The playback cursor is on September 2. The footer says September 3. Ask the dispatcher to show which time belongs to the selected point before using it to assign a job.</figcaption>
 </figure>
 <nav class="jump" aria-label="In this guide"><div class="wrap">
-  <a href="#worksheet">Worksheet</a><a href="#setup">Set up</a><a href="#recovery">Reconnect</a><a href="#export">Export</a><a href="#roles">Access &amp; exit</a><a href="#decision">Decision</a>
+  <a href="#worksheet">Worksheet</a><a href="#setup">Live map</a><a href="#recovery">Reconnect</a><a href="#export">Export</a><a href="#roles">Access &amp; exit</a><a href="#decision">Decision</a>
 </div></nav>
 <div class="copy first">
-  <p>Keep the crew at the east gate. The late position belongs in the trip history. It tells you where the van was thirty seconds earlier.</p>
-  <p>Now ask the person running your software demo to prove both parts of that answer. Watch the marker while the missing point arrives. Then ask for the position export. A map can look right even when a report drops part of the journey. A complete report can hide a marker that briefly jumped back to the wrong gate.</p>
-  <p>To find the best GPS tracking software for your fleet, give every candidate the same vehicle, interruption and acceptance rules. Start with one dispatcher and one test vehicle. Keep a record that someone who missed the demo can inspect.</p>
+  <p>Start the demo by asking someone to leave Replay and find the latest valid position. Watch what they check before they answer.</p>
+  <p>In the Open VTS screen above, the timeline is at point 559 of 1,441. The selected time is 09:17:51 AM on September 2. The <strong>Last Updated</strong> label at the bottom right reads 01:39 PM on September 3. You can read both perfectly and still send a crew to yesterday’s stop.</p>
+  <p>The best GPS tracking software for your fleet should help a dispatcher resolve that ambiguity in the middle of a shift. Give each candidate the same tracker, a controlled interruption and a request for the underlying records. Then ask someone who missed the demo to reconstruct the trip.</p>
+  <p>We’ll use six screens from <a href="https://openvts.io/product/vehicle-tracking-software">Open VTS</a>, the self-hosted tracking software we make, to show where to look. The screenshots contain demonstration data. A separate fictional van lets you test the same problem on any platform.</p>
 </div>
 <section id="worksheet" class="wide-block exhibit downloads" aria-labelledby="worksheet-heading">
-  <div class="eyebrow">Field kit &nbsp; / &nbsp; D01</div>
-  <h2 id="worksheet-heading">Take a blank worksheet to the demo</h2>
-  <p>Record the build, seven required checks and three preferences. The interactive worksheet runs locally in your browser. Save your results as a CSV or print to PDF before closing the tab.</p>
+  <div class="eyebrow">Open VTS &nbsp; / &nbsp; Field kit D01</div>
+  <h2 id="worksheet-heading">Take the test to your next demo</h2>
+  <p>Use one worksheet per configuration. Record evidence for seven requirements and three preferences. Save the results locally as a CSV or print to PDF before closing the tab.</p>
   <div class="actions"><a class="button" href="d01-worksheet.html" download>Download worksheet <span aria-hidden="true">↓</span></a><a href="d01-worksheet.html">Open in browser</a><a href="buyer-test.csv" download>Blank CSV</a></div>
-  <p class="credit">Use one copy per candidate configuration. Label hardware evidence H1 and simulator evidence S1 so a reviewer can tell which run supports each result. The worksheet sends no entries to Open VTS.</p>
+  <p class="credit">Use H1 for a hardware run and S1 for a simulator run. Entries stay in your browser until you save them. The worksheet works offline.</p>
 </section>
 <section class="copy" id="setup">
-  <h2>Agree on the pass conditions before the demo</h2>
-  <p>Write down the decision that depends on the screen. Here, a dispatcher needs to direct a loading crew to the right gate. A position older than 45 seconds requires a call to the yard. Choose your limit with the dispatcher and keep it fixed across candidates.</p>
-  <p>For this exercise, the tracker takes a position every 30 seconds. The 45-second limit allows another 15 seconds after the next expected fix. Those numbers are example operating choices. A parked asset that reports once an hour needs a different test.</p>
-  <h3>G1 &nbsp; Pair the tracker you intend to use</h3>
-  <p>Use a spare tracker on an authorized test vehicle and a separate test account. Record the exact model, firmware, protocol, reporting settings, software build and service plan. Use an alias such as <strong>VAN-01</strong>. Keep real identifiers and customer routes out of shared notes.</p>
-  <p>Match a valid fix to the right vehicle. Compare its time and one field your team actually uses, such as speed, against the device record. A connection indicator alone leaves that question open. A simulator can exercise the software path, but only testing the actual model and firmware can close this check.</p>
-  <h3>G2 &nbsp; Measure what the dispatcher sees</h3>
-  <p>Synchronize the observer’s clock and check the device clock. For three consecutive fresh reports, record the time the tracker captured the position, called the <em>fix time</em>, and the time the dispatcher first saw it. Subtract the first from the second to get the age on first display. Save all three observations and the worst age. A negative age calls for a clock check and another run.</p>
-  <p>For this pilot, all three must be within the chosen limit. Next, pause delivery in an approved simulator while its clock continues. At 09:00:46, a 09:00:00 fix is already too old for our example. Can the dispatcher tell from the time or age shown on the map? Ask where they would send the crew. The agreed action is to call the yard.</p>
+  <h2>Can dispatch trust the position?</h2>
+  <p>Pick one decision. In our exercise, a dispatcher has to send a loading crew to the correct gate. If the position is more than 45 seconds old, the dispatcher must call the yard first.</p>
+  <p>Our example tracker records a fix every 30 seconds. That gives the next fix 15 seconds to reach the screen before the old one expires. Choose a limit that fits your operation and keep it fixed across candidates.</p>
+  <h3>G1 &nbsp; Match the tracker to the vehicle</h3>
+  <p>Start with the exact model and firmware you own. For an Open VTS trial, check the <a href="https://openvts.io/product/supported-devices">supported device directory</a> and confirm the protocol and reporting settings for your unit. Record the software build and service plan. Pair a spare tracker with one authorized test vehicle in an isolated account.</p>
+  <p>In <strong>Maps</strong>, select the vehicle and open <strong>Vehicle Details</strong>. Have the technician compare the device identity with the unit they installed. Then match a fix time and a field such as speed against the device record. Use an alias such as VAN-01 in shared notes. Only the physical unit can close this compatibility check.</p>
 </section>
-<section class="copy" id="recovery">
-  <h2>Bring the van back online</h2>
-  <p>Use the test environment’s supported replay controls. Keep recording positions during the interruption. Do not interrupt an operating fleet. If the tracker always empties its queue oldest first, record what you actually saw. Use a permitted simulator to run the late-arrival case separately.</p>
-  <p>The files below describe a fictional route. They serve as a script for your simulator. Map A, B and C to three distinct test locations and use one test vehicle throughout. If the service rejects historical timestamps, shift every time by the same amount. Keep a record of that shift.</p>
+<figure class="proof wide-block capture desktop" id="screen-details" data-screen="Vehicle Details">
+  <div class="capture-head"><span>Open VTS<span class="capture-title">Vehicle Details</span></span><small>Demo &nbsp; 02 / 06</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/vehicle-details.webp" data-inspect aria-label="Enlarge Open VTS Vehicle Details screenshot"><img loading="lazy" decoding="async" src="screens/vehicle-details.webp" width="1919" height="943" alt="Open VTS Vehicle Details under the map with a stopped vehicle, speed of zero and nine satellites."></a>
+    <div class="reading">
+      <strong>How old is the stop?</strong>
+      <div class="detail"><span>Vehicle Details</span><div class="lens" aria-hidden="true" style="aspect-ratio:362/112"><img src="screens/vehicle-details.webp" loading="lazy" alt="" width="1919" height="943" style="width:530.1105%;left:-245.5801%;top:-664.2857%"></div></div>
+
+      <a class="enlarge" data-inspect href="screens/vehicle-details.webp">View full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>What to check.</strong> The panel shows Stopped, zero speed and nine satellites. Those fields describe a fix. To decide whether to call the driver, check its age against the device record.</figcaption>
+</figure>
+<section class="copy">
+  <h3>G2 &nbsp; Measure what reaches the dispatcher</h3>
+  <p>For three consecutive fresh reports, record the tracker’s fix time and the moment the position first appears on screen. Synchronize the observer’s clock first. Subtract fix time from first display time. Keep each result and the worst age. A negative result means you need to check the clocks and repeat the run.</p>
+  <p>Ask which timestamp feeds <strong>Last Updated</strong> in your build. A server receipt time and a GPS fix time can differ. If you cannot tell which one the label uses, keep the measurement open. The <a href="https://openvts.io/resources/documentation/superadmin-guide/superadmin-map-complete-fleet-tracking-guide">Open VTS map guide</a> describes the available views for a Superadmin. Repeat the check with the dispatcher’s actual access.</p>
+  <p>All three observations should meet your chosen limit. Now pause delivery in an approved simulator while its clock continues. At 09:00:46, a 09:00:00 fix has expired under our rule. Ask the dispatcher what to do. The expected answer is to call the yard.</p>
+</section>
+<section class="wrap route-case" id="recovery">
+  <div><div class="eyebrow">Synthetic exercise &nbsp; / &nbsp; VAN-01</div>
+  <h2>Can an old fix move the van backwards?</h2>
+  <p>The van leaves the west gate, passes under a bridge and reaches the east gate. The underpass record arrives last. The crew should stay at the east gate.</p></div>
+  <img src="../feature/yard.webp" width="1586" height="992" loading="lazy" alt="Illustration of the fictional delivery van, a depot gate and the underpass behind it.">
+</section>
+<section class="copy">
   <h3>G3 &nbsp; Watch the marker while history fills in</h3>
+  <p>Use your simulator’s supported replay controls. The two CSV files below describe the test sequence. Map A, B and C to three distinct test locations. If the service rejects old timestamps, shift every time by the same amount and save the offset.</p>
   <ol class="procedure">
-    <li>Deliver A at the west gate. Pause the uplink after the first fix appears.</li>
-    <li>Hold B, the underpass fix. Restore the link and deliver C at the east gate first. Confirm C is visible before releasing B.</li>
-    <li>Release B. Watch the screen continuously and refresh once afterward. The marker should stay at C. Open history and look for A, B and C in fix-time order.</li>
+    <li>Deliver A at the west gate. Pause the test uplink after the first fix appears. Let the simulator continue recording positions.</li>
+    <li>Hold B, the underpass fix. Restore the link and deliver C at the east gate first. Wait until C appears on the map.</li>
+    <li>Release B. Record the live screen and refresh it once afterward. The marker should stay at C. Open the trip history and look for A, B and C in fix-time order.</li>
   </ol>
-  <p>If C is still waiting to appear, extend the pause before releasing B and log the actual times. If you cannot control or verify the order, mark this case <strong>Not tested</strong>. A clean reconnect in chronological order cannot answer it.</p>
+  <p>If the tracker empties its queue oldest first, log that behavior separately. If you cannot control or confirm delivery order, mark this case <strong>Not tested</strong>. The screen recording matters because the final map alone can hide a brief jump back to B.</p>
 </section>
 <figure class="wide-block replay" id="replay" aria-labelledby="replay-title">
   <div class="eyebrow">Synthetic replay &nbsp; / &nbsp; One vehicle</div>
@@ -162,17 +201,53 @@
   <figcaption>At 09:01:08 the newly received B is already 38 seconds old. C is eight seconds old. Both are inside the 45-second limit, yet only C is the latest fix.</figcaption>
   <div class="actions"><a href="arrivals.csv" download>Download four arrivals (CSV)</a><a href="expected-history.csv" download>Expected history (CSV)</a></div>
 </figure>
-<section class="copy">
-  <h3>G4 &nbsp; Send the same record twice</h3>
-  <p>Retry B with the same vehicle, fix identity, time and payload. Only its delivery time changes. An example of why a buyer might test this comes from the <a href="https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html">AWS IoT Core MQTT documentation</a>. It describes possible repeat delivery even for a subscription at quality of service level 0. Check how your own transport behaves.</p>
-  <p>Compare the position count and the relevant event list immediately before and after the retry. Four entries in a receipt log are fine. A fourth trip position or a second alert for the same event fails this test. Two separate valid fixes taken while parked can share coordinates, so keep their distinct identities.</p>
-  <p>For a closer look at how a device message becomes a map update, see the <a href="https://princeagra21.github.io/open-vts-technical-labs/gps-tracking-software-architecture-from-device-packet-to-live-map/">packet-to-map engineering lab</a>.</p>
+
+<section class="copy" id="retry">
+  <h3>G4 &nbsp; Tell a retry from a parked vehicle</h3>
+  <p>Open <strong>Logs</strong> for your test vehicle. Look for two consecutive rows that show no movement. Would you keep both? The answer depends on when the tracker took each fix.</p>
 </section>
+<figure class="proof wide-block capture desktop" id="screen-logs" data-screen="Logs">
+  <div class="capture-head"><span>Open VTS<span class="capture-title">Logs</span></span><small>Demo &nbsp; 03 / 06</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/logs.webp" data-inspect aria-label="Enlarge Open VTS Logs screenshot"><img loading="lazy" decoding="async" src="screens/logs.webp" width="1919" height="942" alt="Open VTS Logs with successive LOCATION records one minute apart, identical displayed coordinates and zero speed."></a>
+    <div class="reading">
+      <strong>Are these duplicates?</strong>
+      <div class="detail"><span>Time</span><div class="lens" aria-hidden="true" style="aspect-ratio:105/66"><img src="screens/logs.webp" loading="lazy" alt="" width="1919" height="942" style="width:1827.6190%;left:-492.3810%;top:-940.9091%"></div></div>
+      <div class="detail"><span>Position and speed</span><div class="lens" aria-hidden="true" style="aspect-ratio:245/66"><img src="screens/logs.webp" loading="lazy" alt="" width="1919" height="942" style="width:783.2653%;left:-382.8571%;top:-940.9091%"></div></div>
+
+      <a class="enlarge" data-inspect href="screens/logs.webp">View full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>What to check.</strong> The first two rows show 01:40:42 PM and 01:39:42 PM. The displayed coordinates match. Discarding a row just because a vehicle stayed put could erase a genuine report.</figcaption>
+</figure>
+<div class="copy">
+  <p>Now try an actual retry. Send B a second time with the same vehicle, event identity, fix time and payload. Change only its arrival time. The <a href="https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html">AWS IoT Core MQTT documentation</a> describes one example of a transport that can deliver a message more than once, even at quality of service level 0. Check your own transport separately.</p>
+  <p>Compare the event list and the number of positions before and after the retry. Four receipts are fine. A fourth trip position or a second alert for the same event fails this check. If you need to trace where a duplicate entered the system, follow the <a href="https://princeagra21.github.io/open-vts-technical-labs/gps-tracking-software-architecture-from-device-packet-to-live-map/">Open VTS packet-to-map lab</a>.</p>
+</div>
 <section class="copy" id="export">
   <h2>G5 &nbsp; Ask for the file behind the map</h2>
-  <p>Export the individual positions for VAN-01 over a window that starts before A and ends after the retry. Keep the original file. A trip summary cannot establish which three fixes made it into history.</p>
-  <p>Open a copy. Identify the time zone and the meaning of each time column before sorting. If you see a numeric offset, subtract it to get UTC, following <a href="https://datatracker.ietf.org/doc/html/rfc3339#section-4.2">RFC 3339, section 4.2</a>. If the export omits the zone, ask for the report setting that supplies it. Leave the result open if you cannot establish the offset.</p>
+  <p>A manager can hand you a perfectly accurate distance report that cannot answer a simple question. Did the van pass the underpass before it reached the east gate?</p>
 </section>
+<figure class="proof wide-block capture desktop" id="screen-distance" data-screen="Distance report">
+  <div class="capture-head"><span>Open VTS<span class="capture-title">Distance report</span></span><small>Demo &nbsp; 04 / 06</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/distance.webp" data-inspect aria-label="Enlarge Open VTS Distance report screenshot"><img loading="lazy" decoding="async" src="screens/distance.webp" width="1920" height="1693" alt="Open VTS Distance report for ten demo vehicles with 129.8 kilometres total, a chart and a table with an Export control."></a>
+    <div class="reading">
+      <strong>What does one row mean?</strong>
+      <div class="detail"><span>Report scope</span><div class="lens" aria-hidden="true" style="aspect-ratio:407/53"><img src="screens/distance.webp" loading="lazy" alt="" width="1920" height="1693" style="width:471.7445%;left:-84.5209%;top:-205.6604%"></div></div>
+      <div class="detail"><span>Fleet total</span><div class="lens" aria-hidden="true" style="aspect-ratio:158/58"><img src="screens/distance.webp" loading="lazy" alt="" width="1920" height="1693" style="width:1215.1899%;left:-220.2532%;top:-724.1379%"></div></div>
+      <div class="detail"><span>Vehicles</span><div class="lens" aria-hidden="true" style="aspect-ratio:158/58"><img src="screens/distance.webp" loading="lazy" alt="" width="1920" height="1693" style="width:1215.1899%;left:-613.9241%;top:-724.1379%"></div></div>
+      <div class="detail"><span>Table controls</span><div class="lens" aria-hidden="true" style="aspect-ratio:278/56"><img src="screens/distance.webp" loading="lazy" alt="" width="1920" height="1693" style="width:690.6475%;left:-370.8633%;top:-1596.4286%"></div></div>
+
+      <a class="enlarge" data-inspect href="screens/distance.webp">View full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>What to check.</strong> Here, 129.8 km is the total across ten active vehicles. Each result describes a vehicle for the selected day. Exporting this table cannot establish when a specific fix was taken.</figcaption>
+</figure>
+<div class="copy">
+  <p>Go back to the <a href="#screen-logs">Logs screen</a>. The demo shows a <strong>Custom range</strong> control and a <strong>CSV</strong> option. Select the test interval from just before A until after the retry. Inspect the file you actually receive. If each row represents a packet, ask for the corresponding saved position history too.</p>
+  <p>Keep the original and work on a copy. Identify the time zone and what each time field means before sorting. To convert a numeric offset to UTC, subtract the offset, as described in <a href="https://datatracker.ietf.org/doc/html/rfc3339#section-4.2">RFC 3339, section 4.2</a>. If no zone is shown, check the report settings. Leave the result open if you cannot establish it.</p>
+</div>
 <figure class="wide-block conversion">
   <div class="eyebrow">Export check &nbsp; / &nbsp; Synthetic fix B</div>
   <h2>Can you match this row?</h2>
@@ -188,14 +263,31 @@
   <p><strong>Try a deliberate error.</strong> In a disposable copy of the expected file, replace B’s time with its receipt time. The row count still matches. Sorting by the altered time now puts B after C. If your review misses that change, fix the comparison before you rely on it.</p>
 </div>
 <section class="copy" id="roles">
-  <h2>Who can take the data with them?</h2>
-  <h3>G6 &nbsp; Repeat the export as a viewer</h3>
-  <p>Write a small permission rule for the pilot. A viewer may see VAN-01 on the map. Only the fleet manager may export the trip. Ask the administrator to assign those roles to two test users.</p>
-  <p>In separate sessions, confirm the viewer can see the permitted vehicle and cannot export its positions through the normal reporting workflow. Then have the manager export the same interval. If neither can export, check the plan and permissions before crediting the restriction. Save a redacted record of both outcomes.</p>
-  <h3>G7 &nbsp; Rehearse leaving the service</h3>
-  <p>Ask the supplier to identify in writing who can retrieve history, how far back it goes, the format, any fee and the deadline after cancellation. For a self-hosted installation, name the person responsible for backups, restoring access and maintaining any software needed to read the archive.</p>
-  <p>Have someone outside the demo open the sample without signing into the platform. Can they identify the vehicle, reconstruct the three fixes and explain the units? Compare what they received with the agreed exit requirements. The sample verifies readability. Future access still depends on the terms and processes you reviewed.</p>
+  <h2>Who can take the records home?</h2>
+  <h3>G6 &nbsp; Run the same export as two people</h3>
+  <p>Write the access rule before the trial. In this example, the viewer can see VAN-01 on the map. Only the manager may export its history. Ask the administrator to set up those two test accounts. In Open VTS, start with the <a href="https://openvts.io/resources/documentation/admin-guide/team-management">Team Management guide</a> and inspect the member’s assigned permissions.</p>
 </section>
+<figure class="proof wide-block capture desktop" id="screen-permissions" data-screen="Team permissions">
+  <div class="capture-head"><span>Open VTS<span class="capture-title">Team permissions</span></span><small>Demo &nbsp; 05 / 06</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/permissions.webp" data-inspect aria-label="Enlarge Open VTS Team permissions screenshot"><img loading="lazy" decoding="async" src="screens/permissions.webp" width="1920" height="1314" alt="Open VTS team Permissions panel with Self and Global scope descriptions and separate View, Edit and Delete columns."></a>
+    <div class="reading">
+      <strong>Who can take a copy?</strong>
+      <div class="detail"><span>Permission columns</span><div class="lens" aria-hidden="true" style="aspect-ratio:405/38"><img src="screens/permissions.webp" loading="lazy" alt="" width="1920" height="1314" style="width:474.0741%;left:-274.5679%;top:-765.7895%"></div></div>
+      <div class="detail"><span>Maps access</span><div class="lens" aria-hidden="true" style="aspect-ratio:534/63"><img src="screens/permissions.webp" loading="lazy" alt="" width="1920" height="1314" style="width:359.5506%;left:-133.3333%;top:-995.2381%"></div></div>
+
+      <a class="enlarge" data-inspect href="screens/permissions.webp">View full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>What to check.</strong> This screen shows View, Edit and Delete. It does not show a separate export switch. Keep G6 open until the viewer and manager have both tried the same export.</figcaption>
+</figure>
+<div class="copy">
+  <p>Use separate sessions. First have the viewer locate the allowed vehicle and try the restricted export through the normal workflow. Then ask the manager to export the same interval. If both attempts fail, check access and plan settings before drawing a conclusion. Keep a redacted record of each outcome.</p>
+  <h3>G7 &nbsp; Rehearse leaving the service</h3>
+  <p>Ask who can retrieve history, how far back it goes, what it costs and when access ends. Have a colleague open the sample outside the platform. They should be able to identify the vehicle, reconstruct the three fixes and explain the units using only the file and its documentation.</p>
+  <p>For a self-hosted installation such as <a href="https://openvts.io/resources/documentation/getting-started/what-is-open-vts">Open VTS</a>, identify who controls the server and who maintains the backups. Ask that person to demonstrate a restore in an isolated environment and open the same interval. Record the software version, license requirements and any dependencies needed to read the archive.</p>
+  <p>A readable export answers the portability question. A successful restore answers a separate recovery question. If recovery is mandatory for your deployment, record that requirement up front and leave G7 open until you have both results.</p>
+</div>
 <section class="copy" id="decision">
   <h2>Decide whether to widen the pilot</h2>
   <p>Mark each required check <strong>Pass</strong> or <strong>Fail</strong> and add a reference to the evidence. Use <strong>Not tested</strong> for missing access, unavailable controls or an unresolved observation. A promise to enable something later stays in that category.</p>
@@ -209,20 +301,44 @@
   </ol>
   <figcaption>Apply the first matching rule. A failed requirement takes priority over a missing result. A wider pilot still needs its own acceptance criteria.</figcaption>
 </figure>
+
 <div class="copy">
-  <p>When every requirement passes, compare three conveniences. Can another dispatcher explain the late point without help? Can a colleague repeat the export from saved settings? Can support staff see both timestamps on the proposed plan? Each documented success earns one point. Wait for evidence on all three before comparing totals.</p>
-  <p>Suppose the viewer downloads the trip despite the agreed restriction. Even if all three conveniences work, G6 blocks that configuration. Ask for the role change, repeat both sessions and attach the new evidence to a separate run. Keep the original failure in your records.</p>
-  <p>Finish by asking a dispatcher who missed the demo to explain why the van stayed at the east gate. Give them the recording and the exported rows. If the two tell the same story, you have a result the next shift can check. Restore the reporting settings and remove temporary test access when the trial ends.</p>
+  <p>Suppose the viewer downloads the trip despite the agreed rule. Even if every convenience works, G6 blocks that configuration. Correct the role, repeat both sessions and keep the first failure alongside the new results.</p>
+  <p>Once the seven requirements pass, compare three everyday tasks. Can a second dispatcher explain the late point unaided? Can a colleague repeat the export from saved settings? Can support see both timestamps on the proposed plan? Give one point for each documented success. Wait for evidence on all three before comparing totals.</p>
+</div>
+<figure class="proof wide-block capture handset" id="screen-mobile" data-screen="Mobile History">
+  <div class="capture-head"><span>Open VTS<span class="capture-title">Mobile History</span></span><small>Demo &nbsp; 06 / 06</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/mobile-history.jpg" data-inspect aria-label="Enlarge Open VTS Mobile History screenshot"><img loading="lazy" decoding="async" src="screens/mobile-history.jpg" width="720" height="1600" alt="The History tab in the Open VTS mobile app lists demo vehicles with individual timestamps, speeds and distances."></a>
+    <div class="reading">
+      <strong>Can the next shift read the record?</strong>
+
+      <p>Give the incoming dispatcher a phone and a vehicle alias. Ask them to open History, identify the vehicle and read back the time beside it. Then compare their answer with the desktop record for the same vehicle, time zone and interval.</p>
+      <a class="enlarge" data-inspect href="screens/mobile-history.jpg">View full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>What to check.</strong> The first three demo rows show 04:53 PM. The fourth shows 04:49 PM. The four-minute gap is between displayed timestamps. It tells you nothing about network delay on its own.</figcaption>
+</figure>
+<div class="copy">
+  <p>For the final handover, give a colleague the recording and the exported rows. Ask which gate they would send the crew to and why. Their answer should account for both the underpass record and the newer east gate fix. Save the worksheet, restore the reporting settings and remove temporary test access.</p>
   <div class="actions"><a class="button" href="d01-worksheet.html" download>Download the worksheet <span aria-hidden="true">↓</span></a><a href="buyer-test.csv" download>Use the CSV version</a></div>
 </div>
 <section class="copy research" id="method">
   <h2>Method and disclosure</h2>
-  <p>This exercise uses one synthetic vehicle, three fictional locations and four deliveries. The replay illustrates our proposed acceptance rules. We did not test a physical tracker or measure a supplier’s service. A single run cannot establish fleet-wide reliability.</p>
-  <p><a href="https://openvts.io/">Open VTS</a> publishes this guide and sells commercially licensed, self-hosted GPS tracking software. We used AI to help prepare the text, illustration and test tools. The worksheet starts blank and gives no supplier a rating.</p>
-  <p>For the wider procurement decision, including operating costs, see our <a href="https://openvts.io/resources/blog/best-gps-tracking-software">fleet buyer’s guide</a>. For the test files and instructions, see the <a href="https://github.com/openvtsofficial/open-vts-guides">Guides repository</a>.</p>
+  <p>Images courtesy of Open VTS. The six screenshots come from the <a href="https://openvts.io/resources/content-library/product-screenshots">official product screenshot pack</a>, version 2.0, dated September 3, 2026. They show demonstration data from different views. The pack version identifies the collection. Controls can vary by software build, role and configuration.</p>
+  <p>VAN-01, its three locations and the four deliveries are a separate synthetic exercise. The <a href="https://github.com/openvtsofficial/open-vts-guides">reproduction files</a> check the example. We did not measure a supplier’s service or run this scenario on a physical tracker.</p>
+  <p><a href="https://openvts.io/">Open VTS</a> publishes this guide and sells commercially licensed, self-hosted GPS tracking software. We used AI to help draft the text, illustrate the fictional depot and build the test tools. The worksheet starts blank. For broader selection criteria and operating costs, see our <a href="https://openvts.io/resources/blog/best-gps-tracking-software">fleet buyer’s guide</a>.</p>
 </section>
 </article>
 </main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head"><strong id="viewer-title">Open VTS</strong>
+    <div><button type="button" id="scale" aria-pressed="false">Actual size</button>
+    <a id="original" href="screens/replay.webp" target="_blank" rel="noopener">Open image ↗</a>
+    <button type="button" id="dismiss" autofocus>Close <span aria-hidden="true">×</span></button></div>
+  </div>
+  <div id="viewport" tabindex="0" role="region" aria-label="Screenshot. Scroll to pan when zoomed."></div>
+</dialog>
 <footer class="wrap end">
   <a class="brand" href="../"><img src="../feature/openvts-logo-primary-black.svg" alt="Open VTS" width="145" height="52"><span>Guides</span></a>
   <a href="#top">Back to top ↑</a>
