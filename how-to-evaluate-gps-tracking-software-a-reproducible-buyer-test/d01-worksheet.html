@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>GPS tracking buyer worksheet | Open VTS Guides</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:34px 5%;color:#141414;max-width:1080px;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;border-bottom:2px solid;padding-bottom:14px}
+h1,h2,h3,p{margin:0 0 .55em}h1{margin-top:.7em;font-size:clamp(2rem,5vw,3.7rem);line-height:1.05;letter-spacing:-.05em}
+h2{margin-top:1.45em;letter-spacing:-.035em}p{max-width:76ch}small{color:#474747}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;margin-top:23px}.info label:last-child{grid-column:1/-1}
+input,textarea,select,button{color:inherit;background:white;border:1px solid #737373;border-radius:3px;width:100%;font-family:inherit;font-size:16px;line-height:1.4;min-height:44px;padding:9px}
+input,textarea,select{margin-top:4px;display:block}textarea{resize:vertical}label{font-weight:600;font-size:.88rem}
+select{margin-bottom:8px}button{cursor:pointer;background:#191919;color:#fff;width:auto;font-weight:600;padding:11px 18px}
+:focus-visible{outline:3px solid #235485;outline-offset:3px}
+.check{display:grid;grid-template-columns:1.45fr 1fr;gap:32px;padding:20px 0;border-top:1px solid #bbb}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}.printrecord,[hidden]{display:none}
+#result{padding:22px;background:#f3f3f0;border-left:4px solid;margin-top:30px}
+#headline{font-size:1.35rem;font-weight:700}#detail{margin-top:6px;overflow-wrap:anywhere}
+footer{margin-top:40px;border-top:1px solid;padding-top:12px;font-size:.9rem}
+@media(max-width:650px){.check,.info{grid-template-columns:1fr;gap:16px}body{padding-top:20px}}
+@media print{body{font-size:10pt;padding:0}header,footer{font-size:9pt}h1{font-size:20pt}
+h2,h3{break-after:avoid}.actions,.screen,.ready .inputs,.ready .info label{display:none}
+.ready .printrecord{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.info .printrecord{grid-column:1/-1}footer{margin-top:14px}
+.check,.info{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;break-inside:avoid;padding:9px 0}
+#result{break-inside:avoid;padding:12px}.info{margin-top:5px}#headline{font-size:13pt}}
+</style>
+</head>
+<body>
+<header><strong>Open VTS Guides</strong><span>D01 / Buyer test</span></header>
+<main>
+<h1>GPS tracking buyer worksheet</h1>
+<p>Use a fresh copy per candidate configuration. Record your requirements before the demo. Use test aliases and private evidence references. Keep credentials, driver names and real routes out of this file.</p>
+<p class="screen"><strong>Works offline.</strong> Entries stay in this tab. Save your results below before closing or reloading. The downloaded blank worksheet will stay blank.</p>
+<noscript>JavaScript is off. Print a blank copy and apply the decision rules manually.</noscript>
+<div class="info">
+<label>Candidate and version<input id="field-0" maxlength="160" autocomplete="off"></label>
+<label>Test date and observer<input id="field-1" maxlength="160" autocomplete="off"></label>
+<label>Model and firmware<input id="field-2" maxlength="160" autocomplete="off"></label>
+<label>Reporting interval and age limit<input id="field-3" maxlength="160" autocomplete="off"></label>
+<label>Run ID and time zone<input id="field-4" maxlength="160" autocomplete="off"></label>
+<div class="printrecord"></div>
+</div>
+<h2>Run the same scenario</h2>
+<p>Use one authorized test vehicle. For the synthetic replay, supply a valid fix at the west gate (A, 09:00:00 UTC), hold the underpass fix (B, 09:00:30), then deliver the east gate fix (C, 09:01:00). Release B and retry B once. On the replay clock, receive A, C, B, B at 09:00:04, 09:01:04, 09:01:08 and 09:01:12 UTC. B is 18 km/h or 5 m/s. A and C are stationary.</p>
+<p>Use a permitted simulator for controlled order. Label evidence by run, such as H1 for hardware and S1 for simulation. Only hardware can satisfy G1. Choose <strong>Not tested</strong> for conditions you could not observe. Cite evidence for every pass or failure.</p>
+<h2>Seven required checks</h2>
+<p>One failed requirement blocks this configuration. Any missing required result or evidence puts the decision on hold. If all seven pass with evidence and the run details are complete, move to a wider pilot.</p>
+<div class="check" data-id="G1">
+  <div><h3>G1 &nbsp; Device match</h3><p>Connect the proposed tracker model and firmware in the test tenant. Match its identity, fix time and one required field to the correct vehicle.</p><small>Keep &nbsp; Model, firmware, build and paired record</small></div>
+  <div class="inputs"><label for="status-G1">G1 result</label><select id="status-G1"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G1">G1 evidence or reason</label><textarea rows="2" id="note-G1" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="G2">
+  <div><h3>G2 &nbsp; Freshness</h3><p>Observe three consecutive on-time fixes within the chosen age limit. Pause delivery. Check that the age or timestamp reveals the stale fix when the limit passes.</p><small>Keep &nbsp; Fix and display times, age limit and stale view</small></div>
+  <div class="inputs"><label for="status-G2">G2 result</label><select id="status-G2"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G2">G2 evidence or reason</label><textarea rows="2" id="note-G2" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="G3">
+  <div><h3>G3 &nbsp; Recovery</h3><p>Deliver A, then C, then delayed B. Confirm the marker stays at C as B fills the gap in history. Check again after a refresh.</p><small>Keep &nbsp; Arrival log, marker recording and A–B–C history</small></div>
+  <div class="inputs"><label for="status-G3">G3 result</label><select id="status-G3"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G3">G3 evidence or reason</label><textarea rows="2" id="note-G3" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="G4">
+  <div><h3>G4 &nbsp; Retry</h3><p>Deliver the same B record again with the same event identity. The position count must stay at three and no second business event should appear.</p><small>Keep &nbsp; Counts and event list before and after retry</small></div>
+  <div class="inputs"><label for="status-G4">G4 result</label><select id="status-G4"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G4">G4 evidence or reason</label><textarea rows="2" id="note-G4" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="G5">
+  <div><h3>G5 &nbsp; Export</h3><p>Reconcile A, B and C with the exported fixes. Check identity, UTC offsets, speed units and the actual time each position was taken.</p><small>Keep &nbsp; Original export and normalized comparison</small></div>
+  <div class="inputs"><label for="status-G5">G5 result</label><select id="status-G5"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G5">G5 evidence or reason</label><textarea rows="2" id="note-G5" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="G6">
+  <div><h3>G6 &nbsp; Role limits</h3><p>Use assigned test roles. The viewer must see the allowed vehicle but cannot use the restricted export. Confirm the permitted role can export it.</p><small>Keep &nbsp; Role matrix and both observed results</small></div>
+  <div class="inputs"><label for="status-G6">G6 result</label><select id="status-G6"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G6">G6 evidence or reason</label><textarea rows="2" id="note-G6" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="G7">
+  <div><h3>G7 &nbsp; Data exit</h3><p>Retrieve a portable sample and open it outside the service. Match the required fields to the written retention, exit terms, costs and responsibilities you agreed.</p><small>Keep &nbsp; Readable sample and dated terms reference</small></div>
+  <div class="inputs"><label for="status-G7">G7 result</label><select id="status-G7"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-G7">G7 evidence or reason</label><textarea rows="2" id="note-G7" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<h2>Three preferences</h2>
+<p>Each documented pass earns one point. Compare scores only after all requirements pass and all three preferences have evidence. Untested items remain unknown.</p>
+<div class="check" data-id="P1">
+  <div><h3>P1 &nbsp; Shift handover</h3><p>Ask a second dispatcher to identify the freshest fix and explain the late point without coaching.</p><small>Keep &nbsp; Decision and any help needed</small></div>
+  <div class="inputs"><label for="status-P1">P1 result</label><select id="status-P1"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-P1">P1 evidence or reason</label><textarea rows="2" id="note-P1" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="P2">
+  <div><h3>P2 &nbsp; Repeat report</h3><p>Check whether another operator can reopen saved export settings and reproduce the same three fixes without rebuilding the filters.</p><small>Keep &nbsp; Saved view and repeat export</small></div>
+  <div class="inputs"><label for="status-P2">P2 result</label><select id="status-P2"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-P2">P2 evidence or reason</label><textarea rows="2" id="note-P2" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<div class="check" data-id="P3">
+  <div><h3>P3 &nbsp; Diagnosis</h3><p>Check whether support staff can distinguish receipt time from fix time for B using the tools included in the proposed plan.</p><small>Keep &nbsp; Two timestamp fields or diagnostic record</small></div>
+  <div class="inputs"><label for="status-P3">P3 result</label><select id="status-P3"><option>Not tested</option><option>Pass</option><option>Fail</option></select>
+  <label for="note-P3">P3 evidence or reason</label><textarea rows="2" id="note-P3" maxlength="800"></textarea></div>
+  <div class="printrecord"></div></div>
+<section id="result" aria-live="polite" aria-atomic="true">
+<h2 id="headline">Record the test results</h2><div id="detail"></div>
+</section>
+<div class="actions" hidden><button id="save" type="button">Download results as CSV</button><button type="button" id="print">Print or save as PDF</button></div>
+<p class="screen" id="saved" role="status"></p>
+</main>
+<footer>Published by Open VTS, a GPS tracking software provider. This worksheet contains no vendor ratings. Version 1.0 · 28 December 2026</footer>
+<script>
+'use strict';
+const qs = s => document.querySelector(s);
+const fields = [...document.querySelectorAll('.info input')];
+const tests = [...document.querySelectorAll('.check')];
+const labels = fields.map(f => f.parentElement.firstChild.textContent);
+function readRun() {
+  return tests.map(t => {
+    const id = t.dataset.id, raw = t.querySelector('select').value;
+    const note = t.querySelector('textarea').value.trim();
+    const status = note ? raw : 'Not tested';
+    return {id, raw, note, status};
+  });
+}
+function summary() {
+  const rows = readRun(), gates = rows.slice(0,7), prefs = rows.slice(7);
+  const failed = gates.filter(x => x.raw === 'Fail').map(x => x.id);
+  const pending = gates.filter(x => x.status === 'Not tested').map(x => x.id);
+  const gaps = rows.filter(x => x.raw !== 'Not tested' && !x.note).map(x => x.id);
+  const missing = fields.some(f => !f.value.trim());
+  const ok = gates.filter(x => x.status === 'Pass').length;
+  const tested = prefs.filter(x => x.status !== 'Not tested').length;
+  const points = prefs.filter(x => x.status === 'Pass').length;
+  const ready = !failed.length && !pending.length && !missing;
+  const decision = failed.length ? 'Blocked · ' + failed.join(', ') + ' failed' :
+    ready ? 'Ready for a wider pilot' : 'Hold for evidence';
+  const details = [ok + ' of 7 required checks passed with evidence.'];
+  if (missing) details.push('Complete the run details.');
+  if (pending.length) details.push('Open checks: ' + pending.join(', ') + '.');
+  if (gaps.length) details.push('Add evidence for ' + gaps.join(', ') + '.');
+  details.push(ready && tested === 3 ? 'Preference score: ' + points + ' / 3.' :
+    'Preferences documented: ' + tested + ' / 3. Score withheld.');
+  qs('#headline').textContent = decision;
+  qs('#detail').textContent = details.join(' ');
+  qs('.info .printrecord').textContent = fields.map((f,i) => labels[i] + ': ' + (f.value.trim() || '—')).join('\n');
+  tests.forEach((t,i) => {
+    t.querySelector('.printrecord').textContent = rows[i].raw + '\n' + (rows[i].note || 'Evidence: __________________');
+  });
+}
+function quote(value) {
+  const plain = String(value).replace(/[\r\n\t]+/g,' ').trim();
+  const safe = /^[=+@\-＝＋＠－]/.test(plain) ? "'" + plain : plain;
+  return '"' + safe.replace(/"/g,'""') + '"';
+}
+qs('#save').addEventListener('click', () => {
+  summary();
+  const rows = readRun();
+  const table = [['Check','Type','Name','Test and acceptance rule','Evidence to keep','Result','Evidence reference or reason',...labels,'Decision','Details']];
+  tests.forEach((t,i) => {
+    const x = rows[i];
+    table.push([x.id,i<7?'Required':'Preference',t.querySelector('h3').textContent.slice(2).trim(),t.querySelector('p').textContent,
+      t.querySelector('small').textContent.slice(4).trim(),x.raw,x.note,...fields.map(f => f.value),qs('#headline').textContent,qs('#detail').textContent]);
+  });
+  const csv = table.map(line => line.map(quote).join(',')).join('\r\n')+'\r\n';
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  link.download = 'd01-results.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href),2000);
+  qs('#saved').textContent = 'CSV prepared. Check your downloads before closing.';
+});
+document.querySelector('.actions').hidden = false;
+document.body.classList.add('ready');
+qs('#print').addEventListener('click', () => {summary();window.print()});
+addEventListener('beforeprint',summary);
+document.addEventListener('input', () => {qs('#saved').textContent='';summary()});
+addEventListener('pageshow',summary);
+summary();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+asset,fix_id,point,fix_utc,speed_kmh
+VAN-01,A,West gate,2026-12-28T09:00:00Z,0
+VAN-01,B,Underpass,2026-12-28T09:00:30Z,18
+VAN-01,C,East gate,2026-12-28T09:01:00Z,0

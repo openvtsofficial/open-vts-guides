@@ -1,0 +1,5 @@
+delivery,asset,fix_id,point,fix_utc,received_utc,speed_kmh
+1,VAN-01,A,West gate,2026-12-28T09:00:00Z,2026-12-28T09:00:04Z,0
+2,VAN-01,C,East gate,2026-12-28T09:01:00Z,2026-12-28T09:01:04Z,0
+3,VAN-01,B,Underpass,2026-12-28T09:00:30Z,2026-12-28T09:01:08Z,18
+4,VAN-01,B,Underpass,2026-12-28T09:00:30Z,2026-12-28T09:01:12Z,18
