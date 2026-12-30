@@ -1,0 +1,4 @@
+case,route_time,route_key,route_revision,stop_key,assignment_time,trip_key,vehicle,entry_time,entry_key,work_key,attempt,review_time,evidence,work_outcome,next_action
+refusal,08:00,R-12,1,S-03,08:02,T-41,V-07,09:05,E-05,W-41,1,09:07,D-41,Access denied,Arrange another visit
+receipt,08:00,R-12,1,S-03,08:02,T-41,V-07,09:05,E-05,W-41,1,09:07,P-41,Delivered,Close this job
+missing,08:00,R-12,1,S-03,08:02,T-41,V-07,09:05,E-05,W-41,1,09:07,,Pending,Request evidence
