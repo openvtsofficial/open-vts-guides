@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPS Tracking Platform vs GPS Tracking Service: Who Owns the Infrastructure?</title>
+  <meta name="description" content="Compare a hosted GPS tracking service, a licensed platform and open source. Use a responsibility matrix to find out who can restore fleet history when a lead is away.">
+  <meta name="author" content="Open VTS">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/">
+  <link rel="icon" href="../feature/openvts-icon-black.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Open VTS Guides">
+  <meta property="og:title" content="GPS Tracking Platform vs GPS Tracking Service: Who Owns the Infrastructure?">
+  <meta property="og:description" content="Compare a hosted GPS tracking service, a licensed platform and open source. Use a responsibility matrix to find out who can restore fleet history when a lead is away.">
+  <meta property="og:url" content="https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/">
+  <meta property="og:image" content="https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/screens/handover-register.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open VTS Guides. A restore handover runs from approval through the missing operator to a fleet check.">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GPS Tracking Platform vs GPS Tracking Service: Who Owns the Infrastructure?">
+  <meta name="twitter:description" content="Compare a hosted GPS tracking service, a licensed platform and open source. Use a responsibility matrix to find out who can restore fleet history when a lead is away.">
+  <meta name="twitter:image" content="https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/screens/handover-register.jpg">
+  <meta name="twitter:image:alt" content="Open VTS Guides. A restore handover runs from approval through the missing operator to a fleet check.">
+  <link rel="preload" href="../feature/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../feature/guides.css">
+  <link rel="stylesheet" href="handover-register.css">
+  <script defer src="handover-register.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GPS Tracking Platform vs GPS Tracking Service: Who Owns the Infrastructure?",
+  "url": "https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/",
+  "mainEntityOfPage": "https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/",
+  "description": "Compare a hosted GPS tracking service, a licensed platform and open source. Use a responsibility matrix to find out who can restore fleet history when a lead is away.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en",
+  "articleSection": "Platform ownership",
+  "author": {
+    "@type": "Organization",
+    "name": "Open VTS",
+    "url": "https://openvts.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Open VTS",
+    "url": "https://openvts.io/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://openvtsofficial.github.io/open-vts-guides/feature/openvts-logo-primary-black.svg"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://openvtsofficial.github.io/open-vts-guides/gps-tracking-platform-vs-gps-tracking-service-who-owns-the-infrastructure/screens/handover-register.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Open VTS Guides",
+    "url": "https://openvtsofficial.github.io/open-vts-guides/"
+  }
+}
+  </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="../" aria-label="Open VTS Guides home"><img src="../feature/openvts-logo-primary-black.svg" alt="Open VTS" width="158" height="57"><span>Guides</span></a>
+  <nav aria-label="Primary"><a href="../" class="home-link">All guides</a><a href="#screen-server" class="screens-link">Product screens</a><a href="#worksheet">Register <span aria-hidden="true">↓</span></a></nav>
+</header>
+<main id="main">
+<article>
+<header class="wrap opening">
+  <div class="eyebrow">Guide D02 <span class="slash">/</span> Platform ownership</div>
+  <h1>GPS Tracking Platform vs GPS Tracking Service: Who Owns the Infrastructure?</h1>
+  <p class="standfirst">A dispatcher can still sign in, but yesterday’s journeys are missing. The usual operator is away. Who can authorize a restore, who can carry it out and who decides when the history is usable?</p>
+  <div class="byline"><strong>By Open VTS</strong><time datetime="2026-12-31">December 31, 2026</time><a href="#method">Sources and disclosure</a></div>
+</header>
+<figure id="screen-server" class="wrap opener capture server" data-screen="Server status">
+  <div class="capture-head"><span><img src="../feature/openvts-logo-primary-black.svg" width="124" height="45" alt="Open VTS"><span class="capture-title">Server status</span></span><small>Demo &nbsp; 01 / 02</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/server.webp" data-inspect aria-label="Enlarge Open VTS Server status"><img fetchpriority="high" src="screens/server.webp" width="1150" height="308" alt="Open VTS Server Health Monitoring displays Local agent offline next to Refresh, with a last check time and a warning beneath it."></a>
+    <div class="reading">
+      <strong>Who can act on this warning?</strong>
+      <div class="detail"><span>Monitoring view</span><div class="lens" aria-hidden="true" style="aspect-ratio:336/78"><img src="screens/server.webp" alt="" width="1150" height="308" style="width:342.26190%;left:-5.35714%;top:-19.23077%"></div></div>
+      <div class="detail"><span>Agent status</span><div class="lens" aria-hidden="true" style="aspect-ratio:262/53"><img src="screens/server.webp" alt="" width="1150" height="308" style="width:438.93130%;left:-330.53435%;top:-37.73585%"></div></div>
+      <a class="enlarge" href="screens/server.webp" data-inspect>Enlarge detail <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>Open VTS demo detail.</strong> The server panel shows a last check and an offline agent. Record that observation and ask who owns the next check. This demo says nothing about the cause of missing journeys or the state of a backup.</figcaption>
+</figure>
+<nav class="jump" aria-label="In this article"><div class="wrap">
+  <a href="#control">Control</a><a href="#matrix">Duties</a><a href="#permissions">Access</a><a href="#drill">Drill</a><a href="#worksheet">Register</a><a href="#method">Sources</a>
+</div></nav>
+<div class="copy first">
+  <p>A GPS tracking platform is the software your team uses to track vehicles. A GPS tracking service is an arrangement to run tracking for you. One provider can offer both.</p>
+  <p>To find out who controls the infrastructure, ask who holds the hosting account, who can authorize work and who has agreed to perform it. Then ask the fleet manager who can accept the result. You may get four different answers.</p>
+  <p>Take yesterday’s missing history as a paper exercise. The fastest way to expose a gap in the agreement is to remove the person everyone normally calls.</p>
+</div>
+<section class="copy" id="control">
+  <h2>Which part of the platform do you control?</h2>
+  <p>Picture a fleet that rents a server under its own account, licenses the tracking application and pays an installer to set it up. The fleet can receive the hosting invoice while the installer is the only person familiar with the deployment. The software publisher may have agreed to answer product questions. Who has agreed to recover a database at the start of a shift?</p>
+  <p>Separate three decisions before checking the paperwork.</p>
+  <h3>Who operates the application?</h3>
+  <p>In a hosted software service, the provider runs the application and underlying environment for the customer. The fleet may manage drivers, users and reporting preferences. With a rented virtual server, the provider can still run the underlying hardware while the customer controls the operating system and installed application. The <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf#page=6">NIST service models</a> explain this difference under SaaS and IaaS.</p>
+  <h3>What rights come with the software?</h3>
+  <p>A commercial license can allow operation on your infrastructure while the publisher retains rights in the software. For example, the <a href="https://openvts.io/terms-of-use">Open VTS terms</a> distinguish the main platform license from control over the customer’s deployment and operational data. Sections 1, 3, 4 and 6 describe scope, customer responsibilities and software rights. Check the signed agreement for any changes to that arrangement.</p>
+  <p>An open-source license covers rights such as access to source and the ability to distribute modifications under the applicable terms. The <a href="https://opensource.org/osd">Open Source Definition, sections 1–3</a>, gives the criteria. You can operate such software yourself or pay a service provider to run it. Someone still has to take the call.</p>
+  <h3>Who can put the records back to work?</h3>
+  <p>The operator may be able to recover an application while the dispatcher is the only person who can say which journeys matter. Agree on the period, the time zone and an example record before an incident. Keep the reference in a controlled system. For this exercise we use fictional IDs.</p>
+</section>
+<section class="copy" id="matrix">
+  <h2>Assign six duties across three arrangements</h2>
+  <p>Use the matrix to mark up a proposal. The first column of answers assumes a provider-operated service. The other two assume that the fleet operates the application. A managed contract can move a duty between columns. Record the clause that makes the move.</p>
+  <p>These are suggested starting assignments. Follow the source links in each row to check the underlying distinction or task, then use the evidence column to verify the arrangement you have actually been offered.</p>
+</section>
+<div class="wide-block data responsibility"><table role="table">
+<caption>Infrastructure responsibility matrix · proposed assignments</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Duty and basis</th><th scope="col" role="columnheader">Hosted service</th><th scope="col" role="columnheader">Licensed on your server</th><th scope="col" role="columnheader">Self-run open source</th><th scope="col" role="columnheader">Ask to see</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf#page=6">Hosting account</a></th><td role="cell"><span aria-hidden="true">Hosted service</span>Provider runs the service environment.</td><td role="cell"><span aria-hidden="true">Licensed on your server</span>Fleet controls its hosting account.</td><td role="cell"><span aria-hidden="true">Self-run open source</span>Fleet chooses and runs the deployment.</td><td role="cell"><span aria-hidden="true">Ask to see</span>Account owner and authorized support route.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://openvts.io/resources/documentation/maintenance/system-updates">Application updates</a></th><td role="cell"><span aria-hidden="true">Hosted service</span>Provider schedules service changes.</td><td role="cell"><span aria-hidden="true">Licensed on your server</span>Fleet or appointed operator applies supported releases.</td><td role="cell"><span aria-hidden="true">Self-run open source</span>Fleet chooses releases and maintains local changes.</td><td role="cell"><span aria-hidden="true">Ask to see</span>Change owner and a recent verification record.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://openvts.io/terms-of-use">Recovery authority</a></th><td role="cell"><span aria-hidden="true">Hosted service</span>Fleet requests help through the agreed channel.</td><td role="cell"><span aria-hidden="true">Licensed on your server</span>Fleet names who may authorize recovery.</td><td role="cell"><span aria-hidden="true">Self-run open source</span>Fleet assigns the same decision explicitly.</td><td role="cell"><span aria-hidden="true">Ask to see</span>Approved requesters and escalation terms.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://openvts.io/product/self-hosted-vs-saas">Backups and restore</a></th><td role="cell"><span aria-hidden="true">Hosted service</span>Check what the provider can restore for one fleet.</td><td role="cell"><span aria-hidden="true">Licensed on your server</span>Fleet arranges copies and a recovery operator.</td><td role="cell"><span aria-hidden="true">Self-run open source</span>Fleet covers data, configuration and custom dependencies.</td><td role="cell"><span aria-hidden="true">Ask to see</span>Recovery scope and last isolated restore record.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://csrc.nist.gov/pubs/sp/800/84/final">Acceptance exercise</a></th><td role="cell"><span aria-hidden="true">Hosted service</span>Fleet checks the returned records with support.</td><td role="cell"><span aria-hidden="true">Licensed on your server</span>Fleet validates the restored history with its operator.</td><td role="cell"><span aria-hidden="true">Self-run open source</span>Fleet checks history against its chosen build.</td><td role="cell"><span aria-hidden="true">Ask to see</span>Named reviewer and a known comparison record.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://openvts.io/resources/documentation/user-guide/reports">Report export</a></th><td role="cell"><span aria-hidden="true">Hosted service</span>Fleet requests or runs the permitted export.</td><td role="cell"><span aria-hidden="true">Licensed on your server</span>Fleet checks role, scope and fields.</td><td role="cell"><span aria-hidden="true">Self-run open source</span>Fleet verifies the exporter it maintains.</td><td role="cell"><span aria-hidden="true">Ask to see</span>Readable sample, units, time zone and coverage.</td></tr>
+</tbody></table></div>
+<div class="copy">
+  <p>The last two columns look similar because the fleet runs both installations. The license changes what you can do with the code. It takes a separate operating agreement to move a recovery duty. The <a href="https://openvts.io/product/self-hosted-vs-saas">Open VTS deployment comparison</a> makes the same distinction between setup assistance and ongoing operations.</p>
+  <p>Read the backup row closely. A provider may be able to recover its entire service after an outage. Ask whether it can return one fleet’s records for a particular day, what happens to newer data and who approves the request. If the answer is unknown, write that down. A report might help dispatch reconstruct a shift. Even a complete report export can omit the application settings needed to bring a server back.</p>
+</div>
+<section class="copy" id="permissions">
+  <h2>Check what an administrator can actually do</h2>
+  <p>Ask the operator to identify the application role used for a routine report and the separate route for infrastructure support. You can do this with a redacted example and an agreed escalation procedure. Nobody needs to share a password or change access.</p>
+</section>
+<figure id="screen-permissions" class="wrap proof capture permissions" data-screen="Permissions">
+  <div class="capture-head"><span><img src="../feature/openvts-logo-primary-black.svg" width="124" height="45" alt="Open VTS"><span class="capture-title">Permissions</span></span><small>Demo &nbsp; 02 / 02</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/permissions.webp" data-inspect aria-label="Enlarge Open VTS Permissions"><img loading="lazy" src="screens/permissions.webp" width="859" height="997" alt="The Open VTS Permissions panel shows zero menus and permissions, with View, Edit and Delete columns and No access on Vehicles."></a>
+    <div class="reading">
+      <strong>Which rights are visible?</strong>
+      <div class="detail"><span>Member summary</span><div class="lens" aria-hidden="true" style="aspect-ratio:472/80"><img loading="lazy" src="screens/permissions.webp" alt="" width="859" height="997" style="width:181.99153%;left:-4.66102%;top:-103.75000%"></div></div>
+      <div class="detail"><span>Users and vehicles</span><div class="lens" aria-hidden="true" style="aspect-ratio:539/236"><img loading="lazy" src="screens/permissions.webp" alt="" width="859" height="997" style="width:159.36920%;left:-3.89610%;top:-93.22034%"></div></div>
+      <a class="enlarge" href="screens/permissions.webp" data-inspect>Enlarge detail <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>Open VTS demo detail.</strong> The account in this detail has no assigned menus or permissions. Check the intended role for a specific task. A menu grant alone cannot tell you who holds the hosting contract.</figcaption>
+</figure>
+<div class="copy">
+  <p>In the <a href="https://openvts.io/resources/documentation/admin-guide/team-management">Open VTS Team Management guide</a>, account status and direct permissions are separate. For the application task, ask for evidence that the intended member can obtain the permitted report. For the hosting task, ask who may open a recovery case and which channel recognizes that role. Keep the two references alongside different duties.</p>
+  <p>An installer who can show the server screen may have finished the contracted work months ago. If the agreement ends at installation, appoint someone to operate the system and obtain their acceptance before assigning that duty.</p>
+</div>
+<section class="copy" id="drill">
+  <h2>Take the usual operator off duty</h2>
+  <p>Use a discussion exercise with the fleet lead, the person who handles support and a dispatcher. The idea follows the exercise approach in <a href="https://csrc.nist.gov/pubs/sp/800/84/final">NIST SP 800-84</a>. The example below is our own. It runs entirely on paper or in the local register.</p>
+  <p>In the fictional incident, the dispatcher expects journey J-17 from van V-07 on the previous day between 14:00 and 15:00 UTC. First have the dispatcher check the vehicle, permissions, report period, time zone and saved report time. If a corrected selection shows J-17, close the reporting question and record what changed. That outcome gives no reason to start a restore.</p>
+  <p>Now assume the record still appears to be missing. Ask who investigates the gap before anybody authorizes recovery. For the second part of the drill, suppose that investigation is complete and recovery has been approved. Ops-A, the usual executor, is away.</p>
+</section>
+<figure class="wide-block exhibit trial" id="experiment">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Fictional handover · Ops-A away</div>
+  <h3>Who takes the middle step?</h3>
+  <div class="sequence">
+    <div><small>01 · Authorize</small><b>Fleet lead</b><span>Request R-17</span></div>
+    <div><small>02 · Restore</small><b id="handover">Unassigned</b><span id="proof-ref">No alternate on file</span></div>
+    <div><small>03 · Accept</small><b>Dispatch</b><span>Check journey J-17</span></div>
+  </div>
+  <div class="choices" role="group" aria-label="Change the recovery assignment" hidden>
+    <button type="button" aria-pressed="true">No alternate</button>
+    <button type="button" aria-pressed="false">Name Ops-B</button>
+    <button type="button" aria-pressed="false">Add evidence B-2</button>
+  </div>
+  <div class="readout" role="status" aria-atomic="true"><strong>1 gap</strong><span>Restore has no available executor.</span></div>
+  <figcaption>Five other assignments stay covered in this example. With Ops-A away, naming Ops-B alone leaves one gap. Adding the fictional authorization reference B-2 closes the assignment gap. No system has been restored.</figcaption>
+</figure>
+<div class="copy">
+  <h3>What would count as evidence?</h3>
+  <p>Ask the proposed alternate to point to the accepted support scope, duty schedule and approved request route. A reference such as B-2 should lead your reviewer to all three. For a hosted service, a contracted support queue with defined coverage can be the executor. Ask about escalation if the queue is unavailable. You do not need a provider employee’s personal details.</p>
+  <p>Then ask to see a prior, authorized isolated recovery record. Look for the backup time, application configuration, recovered interval, handling of newer records and the person who checked the result. The <a href="https://openvts.io/resources/documentation/maintenance/system-updates">Open VTS update guide</a> lists database and configuration checks before an update. Those are useful preparation. A separate recovery exercise establishes what can actually be recovered.</p>
+  <p>Give dispatch a concrete acceptance question. Does the recovered view contain J-17 for the right vehicle and hour? Does the report still include a known journey recorded later? One match is a useful check on one record. Reconcile the full affected interval before accepting it. Record anything still missing and who will investigate it.</p>
+</div>
+<section class="copy" id="worksheet">
+  <h2>Leave the meeting with a named next step</h2>
+  <p>Download the register and open it in a browser with JavaScript enabled. You can run the exercise offline.</p>
+  <ol>
+    <li>Choose <strong>Load example</strong>. With Ops-A unavailable, check which one of the six rows shows a gap.</li>
+    <li>In Backups and restore, enter <strong>Ops-B</strong> as alternate. Expect the row to stay open until you enter <strong>B-2</strong> in Alternate evidence.</li>
+    <li>Remove B-2 to reopen the gap. Put it back, then try using Ops-A as its own substitute. The row should still show a gap.</li>
+  </ol>
+  <div class="actions"><a class="button" href="handover-register.html" download>Download register <span aria-hidden="true">↓</span></a><a href="handover-register.html">Open in browser</a></div>
+  <p>Start blank for each offer. Use role aliases and private evidence references only. Record one accountable team and the primary executor for every duty, then choose one unavailable executor at a time. Export a copy before closing. The register checks for missing assignments and references. It cannot verify a contract, availability or the quality of a backup.</p>
+  <p>If a row is open, give its accountable team a question and a due date. For this fleet, the question is whether a second operator has authority to handle a recovery request before the next shift. Keep that decision separate from a technical test of the backup itself.</p>
+  <p>Once responsibility is clear, use the <a href="../how-to-evaluate-gps-tracking-software-a-reproducible-buyer-test/">vehicle acceptance exercise</a> to check how a candidate handles a delayed report from a tracker.</p>
+</section>
+<section class="copy notes" id="method">
+  <h2>Method and sources</h2>
+  <p>Open VTS publishes this guide and offers commercially licensed, self-hosted tracking software. We used AI assistance for drafting, code and layout. Images courtesy of Open VTS. Both details come from the <a href="https://openvts.io/resources/content-library/product-screenshots">September 3, 2026 product screenshot pack</a>. We show the server summary and permissions panel without the service list or member profile. The installed build and viewer roles are unspecified.</p>
+  <p>We reviewed the linked sources on December 31, 2026. The rows are our discussion prompts, informed by the NIST service definitions and exercise guidance, the Open Source Definition 1.9 and the linked Open VTS documentation. The example roles and records are fictional. We tested the register locally. We did not access a fleet, simulate an outage or restore a database.</p>
+</section>
+</article>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head"><strong id="viewer-title">Open VTS</strong>
+    <div><button type="button" id="scale" aria-pressed="false">Actual size</button>
+    <a id="original" href="screens/server.webp" target="_blank" rel="noopener">Open image ↗</a>
+    <button type="button" id="dismiss" autofocus>Close <span aria-hidden="true">×</span></button></div>
+  </div>
+  <div id="viewport" tabindex="0" role="region" aria-label="Screenshot. Scroll to pan when zoomed."></div>
+</dialog>
+<footer class="wrap end">
+  <a class="brand" href="../"><img src="../feature/openvts-logo-primary-black.svg" alt="Open VTS" width="145" height="52"><span>Guides</span></a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
