@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vehicle Tracking System for Commercial Fleets: From Pilot to Rollout</title>
+  <meta name="description" content="Plan a vehicle tracking system rollout with six pilot vehicles. Compare two identical pass counts, test a shared access failure and download an acceptance checklist.">
+  <meta name="author" content="Open VTS">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/">
+  <link rel="icon" href="../feature/openvts-icon-black.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Open VTS Guides">
+  <meta property="og:title" content="Vehicle Tracking System for Commercial Fleets: From Pilot to Rollout">
+  <meta property="og:description" content="Plan a vehicle tracking system rollout with six pilot vehicles. Compare two identical pass counts, test a shared access failure and download an acceptance checklist.">
+  <meta property="og:url" content="https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/">
+  <meta property="og:image" content="https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/screens/rollout-plan.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open VTS Guides. Two pilot rosters have four of six passes. Which group can add a van?">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vehicle Tracking System for Commercial Fleets: From Pilot to Rollout">
+  <meta name="twitter:description" content="Plan a vehicle tracking system rollout with six pilot vehicles. Compare two identical pass counts, test a shared access failure and download an acceptance checklist.">
+  <meta name="twitter:image" content="https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/screens/rollout-plan.jpg">
+  <meta name="twitter:image:alt" content="Open VTS Guides. Two pilot rosters have four of six passes. Which group can add a van?">
+  <link rel="preload" href="../feature/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../feature/guides.css">
+  <link rel="stylesheet" href="rollout-plan.css">
+  <script defer src="rollout-plan.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Vehicle Tracking System for Commercial Fleets: From Pilot to Rollout",
+  "url": "https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/",
+  "mainEntityOfPage": "https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/",
+  "description": "Plan a vehicle tracking system rollout with six pilot vehicles. Compare two identical pass counts, test a shared access failure and download an acceptance checklist.",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "articleSection": "Fleet rollout",
+  "author": {
+    "@type": "Organization",
+    "name": "Open VTS",
+    "url": "https://openvts.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Open VTS",
+    "url": "https://openvts.io/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://openvtsofficial.github.io/open-vts-guides/feature/openvts-logo-primary-black.svg"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://openvtsofficial.github.io/open-vts-guides/vehicle-tracking-system-for-commercial-fleets-from-pilot-to-rollout/screens/rollout-plan.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Open VTS Guides",
+    "url": "https://openvtsofficial.github.io/open-vts-guides/"
+  }
+}
+  </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="../" aria-label="Open VTS Guides home"><img src="../feature/openvts-logo-primary-black.svg" alt="Open VTS" width="158" height="57"><span>Guides</span></a>
+  <nav aria-label="Primary"><a href="../" class="home-link">All guides</a><a href="#screen-roster" class="screens-link">Product screens</a><a href="#worksheet">Plan <span aria-hidden="true">↓</span></a></nav>
+</header>
+<main id="main">
+<article>
+<header class="wrap opening">
+  <div class="eyebrow">Guide C02 <span class="slash">/</span> Fleet rollout</div>
+  <h1>Vehicle Tracking System for Commercial Fleets: From Pilot to Rollout</h1>
+  <p class="standfirst">The depot wants to add another van on Monday. Four of six vehicles passed the pilot. Does the next slot go to the city desk, the rural desk or neither?</p>
+  <div class="byline"><strong>By Open VTS</strong><time datetime="2027-01-02">January 2, 2027</time><a href="#method">Sources and disclosure</a></div>
+</header>
+<figure id="screen-roster" class="wrap opener capture roster" data-screen="Inventory">
+  <div class="capture-head"><span><img src="../feature/openvts-logo-primary-black.svg" width="124" height="45" alt="Open VTS"><span class="capture-title">Inventory</span></span><small>Demo &nbsp; 01 / 03</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/roster.webp" data-inspect aria-label="Enlarge Open VTS Inventory"><img fetchpriority="high" src="screens/roster.webp" width="1280" height="329" alt="Open VTS Inventory shows 50 devices managed. Devices and Simcards tabs sit above the Device, SIM Card, Status and Active columns."></a>
+    <div class="reading"><strong>Which vehicles are in the pilot?</strong>
+      <div class="detail"><span>Managed devices</span><div class="lens" aria-hidden="true" style="aspect-ratio:241/58"><img src="screens/roster.webp" alt="" width="1280" height="329" style="width:531.12033%;left:-9.95851%;top:-44.82759%"></div></div>
+      <div class="detail"><span>Two lists to reconcile</span><div class="lens" aria-hidden="true" style="aspect-ratio:251/63"><img src="screens/roster.webp" alt="" width="1280" height="329" style="width:509.96016%;left:-11.15538%;top:-125.39683%"></div></div>
+      <a class="enlarge" href="screens/roster.webp" data-inspect>Enlarge detail <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>Open VTS demo.</strong> This demo counts 50 devices. A spare can sit in inventory without a vehicle. Match each authorized asset to its device and SIM before counting vehicles in the pilot.</figcaption>
+</figure>
+<nav class="jump" aria-label="In this article"><div class="wrap">
+  <a href="#roster">Roster</a><a href="#criteria">Checks</a><a href="#pilots">Pilots</a><a href="#waves">Rollout</a><a href="#worksheet">Plan</a><a href="#method">Sources</a>
+</div></nav>
+<div class="copy first">
+  <p>A commercial fleet should expand a vehicle tracking system only to vehicles that share the conditions it has tested.</p>
+  <p>Start with the next dispatch decision. Can the desk use a fresh report for the right van, fall back to the existing check-in when it cannot and keep other teams’ records private? Group vehicles by what could change those answers. Agree in advance on what would stop each group from expanding.</p>
+  <p>In the two fictional pilots below, four of six vehicles pass. In the first pilot you can put one more city van forward for approval. In the second, the next city van has to wait. You can <a href="#worksheet">run both pilots in the offline plan</a> and change one assumption at a time.</p>
+</div>
+<section class="copy" id="roster">
+  <h2>Start with the roster dispatch actually uses</h2>
+  <p>Imagine a depot with four city vans and two rural vans. The city desk and the rural desk have different duty schedules and may use different notification queues. One administrator manages access for both. That last detail will matter if a permission test fails.</p>
+  <p>Before collecting data, document the approved purpose, shifts, people with access, retention period and who may stop the pilot. Confirm the applicable notice and authorization requirements with the responsible person. Exclude vehicles and hours outside that agreement. Keep the existing dispatch procedure available throughout.</p>
+  <p>Have the installer and dispatcher reconcile the physical asset, device, SIM and software assignment in a restricted register. Date each pairing. Check for spares, a device moved from another vehicle and two rows pointing to the same asset. In the rollout plan use only an alias and a reference to that register.</p>
+  <p><strong>Freeze the denominator.</strong> One row represents one scheduled vehicle on one shift. Label the city rows U1 through U4 and the rural rows R1 and R2. If R1 misses its shift, keep its row. Replacing R1 with another city van would answer a different question.</p>
+  <p>A fleet comparing car tracking software for pool cars with vehicle tracking software for overnight runs needs different test conditions. A driver handover, a change of coverage or the absence of an overnight dispatcher can each justify a separate group. Write down the differences while choosing vehicles.</p>
+</section>
+<section class="copy" id="criteria">
+  <h2>Measure the current check-in before the pilot</h2>
+  <p>Ask a supervisor to record the time of an agreed yard event and the desk’s response in the usual log. Use a common clock and time zone. Record the shift, route type, exceptions and fallback calls. Repeat the same task in the pilot while the usual log continues. A dashboard timestamp by itself cannot tell you how long dispatch took to respond.</p>
+  <p>For the exercise, the baseline runs on day one and the pilot on day two, both from 09:00 to 10:00 UTC. The city desk responded to U3 by phone four minutes after the baseline event. In pilot B the desk took fourteen minutes. Look for the handoff that changed before adding more vans. Two observations cannot establish the cause.</p>
+  <h3>Agree on three mandatory checks per vehicle</h3>
+  <ol>
+    <li><strong>Assignment.</strong> The supervisor’s vehicle alias and the device assigned at the time of the event must agree. Preserve the dated pairing. A different vehicle is a failure even if its coordinates look plausible.</li>
+    <li><strong>Fresh position.</strong> The dispatcher must see a valid position for that vehicle with a fix time after the event, by five minutes after the event. Record fix time and first visibility separately. Replaying an earlier point cannot satisfy this check.</li>
+    <li><strong>Response.</strong> The duty desk must record its response by ten minutes after the same event. Use the dispatch log, including a fallback call if needed. Record the notification receipt separately so a successful call cannot be mistaken for successful delivery.</li>
+  </ol>
+  <p>These limits belong to this exercise. The deadlines are inclusive. Set your own limits with dispatch before testing. For a no-report drill, walk through a missing update on a training record. Ask who makes the fallback call and how they record it. Keep a drill separate from a live observation.</p>
+</section>
+<figure id="screen-alerts" class="wrap proof capture alerts" data-screen="Notifications">
+  <div class="capture-head"><span><img src="../feature/openvts-logo-primary-black.svg" width="124" height="45" alt="Open VTS"><span class="capture-title">Notifications</span></span><small>Demo &nbsp; 02 / 03</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/alerts.webp" data-inspect aria-label="Enlarge Open VTS Notifications"><img loading="lazy" src="screens/alerts.webp" width="1150" height="153" alt="Open VTS Notification Preferences shows Test Notify and tabs including Duration, Geofence and Route."></a>
+    <div class="reading"><strong>Did dispatch receive it?</strong>
+      <div class="detail"><span>Event settings</span><div class="lens" aria-hidden="true" style="aspect-ratio:248/48"><img loading="lazy" src="screens/alerts.webp" alt="" width="1150" height="153" style="width:463.70968%;left:-78.22581%;top:-181.25000%"></div></div>
+      <div class="detail"><span>Available control</span><div class="lens" aria-hidden="true" style="aspect-ratio:154/53"><img loading="lazy" src="screens/alerts.webp" alt="" width="1150" height="153" style="width:746.75325%;left:-457.79221%;top:-20.75472%"></div></div>
+      <a class="enlarge" href="screens/alerts.webp" data-inspect>Enlarge detail <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>Open VTS demo.</strong> Test Notify is visible beside the settings. Ask for a dated receipt and the dispatch response to the agreed test event. A control on this screen tells you neither.</figcaption>
+</figure>
+<section class="copy" id="pilots">
+  <h2>Why four passes lead to different decisions</h2>
+  <p>Score the complete row. A documented contradiction or a confirmed missed requirement means <strong>fail</strong>. A test that did not run, a missing observation or an incomplete record means <strong>untested</strong> unless a failure is already known. Award <strong>pass</strong> only when all three checks pass and you have the baseline, owner and evidence reference.</p>
+  <p>For this exercise, one failure pauses additions to the affected group. Even one untested slot keeps the group on hold. A group with every row passed still needs a comparable next vehicle, evidence that other faults cannot affect it, a complete wave plan and the shared access check.</p>
+</section>
+<figure id="experiment" class="wrap pairs">
+  <div class="kicker">C02 &nbsp; / &nbsp; Synthetic pilots</div>
+  <h2>Same total. Different next van.</h2>
+  <div class="compare">
+<article><div>Pilot A<span>4 / 6 pass</span></div><div class="group"><b>Urban</b><span>4 / 4 pass</span></div><div class="slot"><b>U1</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="slot"><b>U2</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="slot"><b>U3</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="slot"><b>U4</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="group"><b>Rural</b><span>0 / 2 pass</span></div><div class="slot"><b>R1</b><span>No run</span><strong class="untested">Untested</strong></div><div class="slot"><b>R2</b><span>No run</span><strong class="untested">Untested</strong></div></article>
+<article><div>Pilot B<span>4 / 6 pass</span></div><div class="group"><b>Urban</b><span>2 / 4 pass</span></div><div class="slot"><b>U1</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="slot"><b>U2</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="slot"><b>U3</b><span>Reply +14 min</span><strong class="fail">Fail</strong></div><div class="slot"><b>U4</b><span>No run</span><strong class="untested">Untested</strong></div><div class="group"><b>Rural</b><span>2 / 2 pass</span></div><div class="slot"><b>R1</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div><div class="slot"><b>R2</b><span>Reply +6 min</span><strong class="pass">Pass</strong></div></article>
+  </div>
+  <div class="key"><b>Shared checks</b> <span>Change just one condition</span></div>
+  <div class="choices" hidden><button type="button" aria-pressed="true">As recorded</button><button type="button" aria-pressed="false">Verify rural isolation in B</button><button type="button" aria-pressed="false">Fail shared access</button></div>
+  <div class="impact" aria-live="polite"><strong>Only A’s urban group is ready for review.</strong><span>In B the rural desk still needs evidence of a separate delivery path.</span></div>
+  <figcaption>Each row is a different vehicle. Both pilots have four passes among six scheduled vehicles. An access failure holds every group without changing the vehicle counts. A review still needs human sign-off.</figcaption>
+</figure>
+<section class="copy">
+  <h3>Pilot A · Keep the two missing runs visible</h3>
+  <p>U1 to U4 have matching assignments. In each record the desk sees a new valid fix at minute three and responds at minute six. The two rural shifts never run. Counting just completed runs gives four passes out of four. That hides both missing shifts.</p>
+  <p>The city lead has a comparable U5, a checked delivery path and the shared access record. Send U5 alone for review. The rural lead books both missed runs for day three. Neither missing run establishes a coverage problem.</p>
+  <h3>Pilot B · Follow the late response</h3>
+  <p>U1 and U2 pass. U3 has the correct van and a fresh point, but record B-U3 shows a response at minute fourteen. The desk missed its limit by four minutes. U4 has no run. Keep the city desk on its established procedure and pause new city assignments. Compare the event, receipt, queue and duty logs. Correct the cause and repeat U3 and U4.</p>
+  <p>R1 and R2 pass. Before proposing R3, have a second reviewer trace the rural delivery path and the duty roster. If both desks depend on the same queue, or nobody can bound the U3 fault, keep R3 on hold. With documented separation, matching conditions and a passed common check, the rural lead can propose R3 alone.</p>
+</section>
+<figure id="screen-access" class="wrap proof capture access" data-screen="Team access">
+  <div class="capture-head"><span><img src="../feature/openvts-logo-primary-black.svg" width="124" height="45" alt="Open VTS"><span class="capture-title">Team access</span></span><small>Demo &nbsp; 03 / 03</small></div>
+  <div class="capture-body">
+    <a class="frame" href="screens/access.webp" data-inspect aria-label="Enlarge Open VTS Team access"><img loading="lazy" src="screens/access.webp" width="873" height="576" alt="Open VTS Permissions shows zero menus and zero permissions, Self and Global scopes and No access across the Vehicles row."></a>
+    <div class="reading"><strong>Which records can this role see?</strong>
+      <div class="detail"><span>Assigned permissions</span><div class="lens" aria-hidden="true" style="aspect-ratio:300/33"><img loading="lazy" src="screens/access.webp" alt="" width="873" height="576" style="width:291.00000%;left:-21.66667%;top:-290.90909%"></div></div>
+      <div class="detail"><span>Vehicles · View column</span><div class="lens" aria-hidden="true" style="aspect-ratio:133/55"><img loading="lazy" src="screens/access.webp" alt="" width="873" height="576" style="width:656.39098%;left:-324.81203%;top:-720.00000%"></div></div>
+      <a class="enlarge" href="screens/access.webp" data-inspect>Enlarge detail <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figcaption><strong>Open VTS demo.</strong> This example shows No access for Vehicles. Compare the permitted and excluded records under the roles in your pilot. A settings page alone cannot demonstrate enforcement.</figcaption>
+</figure>
+<section class="copy" id="waves">
+  <h2>Where a local pause becomes a fleet hold</h2>
+  <p>Use an authorized training account and two test records. Verify the intended role can read its assigned record. Check separately that an excluded role cannot see it through the relevant views or exports. Record both outcomes with the build and role configuration. The <a href="https://openvts.io/resources/documentation/admin-guide/team-management">Open VTS team guide</a> explains the distinction between an active member and their permissions.</p>
+  <p>Suppose the excluded role can read the test record under the policy used by both desks. Stop expansion for both groups. Follow the approved access incident procedure and have the owner retest before resuming. A separate notification queue cannot isolate a shared permission fault. Missing evidence of the access check also holds both groups.</p>
+  <h3>Write the next shift’s instruction</h3>
+  <p>“City lead, day three. Add U5 only after sign-off. Keep the phone log. Repeat all three checks and the role test. If assignment, freshness, response or access fails, stop further additions and contact the operations desk. Review the log at 10:00 UTC.”</p>
+  <p>Close the wave with a list of exceptions, who owns each one, what changed and the retest result. Keep the earlier result alongside it. Reopen affected checks after a change to firmware, reporting interval, account scope or the delivery path. If the proposed vehicles differ from the pilot, run a new pilot for that group.</p>
+  <h3>Check the capacity of the proposed wave</h3>
+  <p>The <a href="https://openvts.io/product/vehicle-tracking-software">Open VTS platform</a> runs on infrastructure you control. Record the build and installation path from the <a href="https://openvts.io/download">download guide</a>. Compare the proposed vehicle count with the <a href="https://openvts.io/pricing">current license tiers</a>. Enterprise removes the licensed vehicle ceiling. The <a href="https://openvts.io/company/open-vts-facts">platform facts</a> explain how infrastructure, reporting frequency and retention affect capacity.</p>
+  <p>Before a larger wave, validate its expected message load, delayed uploads and report workload in an authorized test environment. Compare processing delay and dispatch response with agreed limits. These six rows cannot establish throughput, reliability or a fleet-wide success rate.</p>
+</section>
+<section class="copy" id="worksheet">
+  <h2>Run the rollout plan offline</h2>
+  <p>Save the HTML file, open it in a browser and choose a pilot. The same file contains a blank six-slot acceptance checklist. Keep private names, device numbers and locations out of the exercise. Export the result before closing the tab.</p>
+  <div class="actions"><a class="button" href="rollout-plan.html" download>Download rollout plan <span aria-hidden="true">↓</span></a><a href="pilot-blank.csv" download>Blank CSV</a></div>
+  <div class="actions"><a href="pilot-a.csv" download>Pilot A records (CSV)</a><a href="pilot-b.csv" download>Pilot B records (CSV)</a></div>
+  <ol>
+    <li>Load pilot B. Confirm that both groups are on hold for different reasons.</li>
+    <li>Under Rural, choose Pass for comparable conditions and isolation. Leave the proof blank. R3 stays on hold. Enter a fictional reference such as B-DEP to see the rural group become ready for review.</li>
+    <li>Change shared access to Fail. Both groups stop. The total still reads four of six.</li>
+  </ol>
+  <p>The worksheet checks the entries. A reviewer has to read the records. Use the <a href="https://openvts.io/resources/blog/gps-tracking-company-vehicles">company vehicle guide</a> to define broader operating rules. If the remaining question is who owns the work after an alert, use the <a href="../fleet-management-software-vs-vehicle-tracking-software-a-workflow-map/">workflow map</a>.</p>
+  <p>End the review with one precise instruction for dispatch, one owner and a time to look again. If you cannot name the next vehicle and explain why its conditions match, leave it out of the wave.</p>
+</section>
+<section class="copy notes" id="method">
+  <h2>Method and sources</h2>
+  <p>Open VTS publishes this guide and makes commercially licensed, self-hosted GPS tracking software. We used AI assistance for drafting, code and design. We checked the linked sources on January 2, 2027.</p>
+  <p>Images courtesy of Open VTS. Inventory, Notification Preferences and Team Permissions are details from the <a href="https://openvts.io/resources/content-library/product-screenshots">September 3, 2026 demo pack</a>. The build and roles are unspecified. The screens illustrate where to look.</p>
+  <p>We created the two fictional rosters, clocks, evidence labels and decision rules for this exercise. We tested the worksheet locally. No customer records, hardware tests, real notifications or fleet rollouts were involved.</p>
+</section>
+</article>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head"><strong id="viewer-title">Open VTS</strong>
+    <div><button type="button" id="scale" aria-pressed="false">Actual size</button>
+    <a id="original" href="screens/roster.webp" target="_blank" rel="noopener">Open image ↗</a>
+    <button type="button" id="dismiss" autofocus>Close <span aria-hidden="true">×</span></button></div>
+  </div>
+  <div id="viewport" tabindex="0" role="region" aria-label="Screenshot. Scroll to pan when zoomed."></div>
+</dialog>
+<footer class="wrap end">
+  <a class="brand" href="../"><img src="../feature/openvts-logo-primary-black.svg" alt="Open VTS" width="145" height="52"><span>Guides</span></a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
